@@ -145,7 +145,7 @@ nav{background:#f5e2d8f5;padding:12px 15px 15px;gap:12px}.navbtn{border:3px doub
 #detail .detail-copy .eyebrow{color:var(--fx-accent)}
 .no-motion #character-fx{display:none!important}
 @media(prefers-reduced-motion:reduce){#character-fx{display:none!important}}
-</style><meta name="gensokyo-release" content="gensokyo-cinema-fracture-v29"><style>
+</style><meta name="gensokyo-release" content="gensokyo-scene-fracture-v30"><style>
 /* Gensokyo music room: lacquer, gilded cords, shrine seals and sakura. */
 #music-bar{isolation:isolate;position:relative;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:16px;padding:13px max(22px,calc((100vw - 1000px)/2));min-height:92px;overflow:hidden;color:#fff1dd;background:radial-gradient(ellipse at 12% 20%,#a65767 0,transparent 48%),radial-gradient(ellipse at 95% 100%,#6f496c 0,transparent 43%),linear-gradient(110deg,#6b263c,#361e38 55%,#39253d);border-top:3px double #e7bf94;border-bottom:3px double #bb8a72;box-shadow:inset 0 0 0 4px #45213b70,inset 0 0 0 5px #ddb18a70,0 5px 13px #49233938;font-family:"Noto Serif KR",Georgia,serif}
 #music-bar:before{content:"";position:absolute;inset:8px;pointer-events:none;z-index:-1;border:1px solid #e5ba923c;background:repeating-linear-gradient(135deg,transparent 0 28px,#f2d2a80a 28px 29px,transparent 29px 56px)}
@@ -335,12 +335,12 @@ nav{background:#f5e2d8f5;padding:12px 15px 15px;gap:12px}.navbtn{border:3px doub
 @keyframes chapter-seal19{0%{opacity:0;transform:rotate(-12deg) scale(1.4)}20%{opacity:.65;transform:rotate(-12deg) scale(1)}68%{opacity:.3}100%{opacity:0}}
 @keyframes chapter-brush19{0%{opacity:0;transform:translateX(-28%)}24%{opacity:.75}100%{opacity:0;transform:translateX(28%)}}
 </style><style>
-#intro-split{position:absolute;inset:0;z-index:30;pointer-events:none;overflow:hidden;background:#182024}
+#intro-split{position:absolute;inset:0;z-index:30;pointer-events:none;overflow:hidden;background:transparent}
 #intro-split[hidden]{display:none}
 #intro-split.split-open{background:transparent}
 #intro-split canvas{width:100%;height:100%;display:block}
 #opening.glass-reveal .mono-stage{animation:glass-depth-focus 2.85s ease-out both}
-@keyframes glass-depth-focus{0%,43%{filter:blur(9px)}76%{filter:blur(2px)}100%{filter:blur(0)}}
+@keyframes glass-depth-focus{0%,42%{filter:blur(0)}57%{filter:blur(5px)}100%{filter:blur(0)}}
 #opening.glass-reveal .opening-copy{animation:glass-title-in 2.9s ease-out both}
 @keyframes glass-title-in{0%,77%{opacity:0}100%{opacity:1}}
 @media(prefers-reduced-motion:reduce){#intro-split{display:none}#opening.glass-reveal .mono-stage,#opening.glass-reveal .opening-copy{animation:none}}
@@ -485,19 +485,26 @@ function breakBoundaryGlass(pane) {
     for(let k=1;k<line.length;k++)lengths.push(lengths[k-1]+Math.hypot(line[k][0]-line[k-1][0],line[k][1]-line[k-1][1]));
     cracks.push({line,lengths,time,duration,width});
   }
-  const stages=[.16,.24,.39,.62,1.02];
+  const stages=[.16,.19,.27,.46,.86];
   for(let i=0;i<rays.length;i++){
-    const delay=random()*.10;
+    const delay=i%4===0?0:.08+random()*.14;
     for(let j=0;j<rings.length;j++){
       const a=j?rings[j-1][i]:origin,b=rings[j][i];
       grow(edge(a,b),stages[j]+delay,stages[j+1]-stages[j],j===0?1.35:.95);
+      if(j>0 && i%3!==0){
+        const spine=edge(a,b),root=spine[Math.floor(spine.length/2)];
+        const side=join(rings[j][i],rings[j][(i+1)%rays.length],.14+.26*random());
+        const fork=join(root,side,.54);
+        fork[1]-=Math.min(7,h*.009);
+        grow([root,fork,side],stages[j]+delay+(stages[j+1]-stages[j])*.68,.13,.48);
+      }
       if(j<3)grow(edge(b,rings[j][(i+1)%rays.length]),stages[j+1]+delay,.10+j*.045,.69);
     }
   }
   const sheen=ctx.createLinearGradient(0,0,w*.61,h);
   [[0,'#111b20'],[.26,'#2c393c'],[.32,'#344346'],[.39,'#263337'],[1,'#10181c']].forEach(([k,c])=>sheen.addColorStop(k,c));
   function intact(t){
-    ctx.fillStyle=sheen;ctx.fillRect(0,0,w,h);
+    ctx.globalAlpha=.15;ctx.fillStyle=sheen;ctx.fillRect(0,0,w,h);ctx.globalAlpha=1;
     for(const c of cracks){
       const amount=Math.min(1,(t-c.time)/c.duration);
       if(amount<=0)continue;
@@ -510,6 +517,26 @@ function breakBoundaryGlass(pane) {
       ctx.lineWidth=c.width+1.6;ctx.strokeStyle='#11191e';ctx.stroke();
       ctx.lineWidth=c.width;ctx.strokeStyle=amount<1?'#e0e9e7':'#b6c8c9';ctx.stroke();
     }
+  }
+  // Capture the opening artwork at its displayed size so adjacent shards line up.
+  const art=document.getElementById('live-illustration');
+  let reflection=null;
+  if(art){
+    const image=new Image(), box=art.getBoundingClientRect(), bounds=canvas.getBoundingClientRect();
+    const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(art)],{type:'image/svg+xml'}));
+    image.onload=()=>{
+      URL.revokeObjectURL(url);
+      const sheet=document.createElement('canvas');
+      sheet.width=Math.ceil(w);sheet.height=Math.ceil(h);
+      const brush=sheet.getContext('2d');
+      if(!brush)return;
+      brush.fillStyle='#fff';brush.fillRect(0,0,w/2,h);
+      brush.fillStyle='#08090a';brush.fillRect(w/2,0,w/2,h);
+      brush.drawImage(image,box.left-bounds.left,box.top-bounds.top,box.width,box.height);
+      reflection=sheet;
+    };
+    image.onerror=()=>URL.revokeObjectURL(url);
+    image.src=url;
   }
   const pieces=[];
   for (let j=0;j<rings.length;j++) for (let i=0;i<rays.length;i++) {
@@ -550,7 +577,14 @@ function breakBoundaryGlass(pane) {
       const shine=Math.pow(Math.max(0,.34+sy*.57-sx*.55),5);
       ctx.globalAlpha=alpha;
       const base=Math.round(23+9*g.tone*Math.min(1,u*6)+75*Math.min(1,shine));
-      shape(front);ctx.fillStyle='rgba('+base+','+(base+8)+','+(base+12)+','+(.96-.43*Math.min(1,u*2))+')';ctx.fill();
+      if(reflection){
+        const o=project(0,0,0),px=project(1,0,0),py=project(0,1,0);
+        ctx.save();shape(front);ctx.clip();
+        ctx.transform(px[0]-o[0],px[1]-o[1],py[0]-o[0],py[1]-o[1],o[0],o[1]);
+        ctx.drawImage(reflection,-g.x,-g.y);
+        ctx.restore();
+      }
+      shape(front);ctx.fillStyle='rgba('+base+','+(base+8)+','+(base+12)+','+(.15+.18*Math.min(1,u*2))+')';ctx.fill();
       // Seal subpixel seams until the fracture reaches this ring.
       ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=.8;ctx.stroke();
       {
