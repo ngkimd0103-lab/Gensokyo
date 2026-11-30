@@ -145,7 +145,7 @@ nav{background:#f5e2d8f5;padding:12px 15px 15px;gap:12px}.navbtn{border:3px doub
 #detail .detail-copy .eyebrow{color:var(--fx-accent)}
 .no-motion #character-fx{display:none!important}
 @media(prefers-reduced-motion:reduce){#character-fx{display:none!important}}
-</style><meta name="gensokyo-release" content="gensokyo-gesture-shatter-v35"><style>
+</style><meta name="gensokyo-release" content="gensokyo-decoded-shatter-v36"><style>
 /* Gensokyo music room: lacquer, gilded cords, shrine seals and sakura. */
 #music-bar{isolation:isolate;position:relative;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:16px;padding:13px max(22px,calc((100vw - 1000px)/2));min-height:92px;overflow:hidden;color:#fff1dd;background:radial-gradient(ellipse at 12% 20%,#a65767 0,transparent 48%),radial-gradient(ellipse at 95% 100%,#6f496c 0,transparent 43%),linear-gradient(110deg,#6b263c,#361e38 55%,#39253d);border-top:3px double #e7bf94;border-bottom:3px double #bb8a72;box-shadow:inset 0 0 0 4px #45213b70,inset 0 0 0 5px #ddb18a70,0 5px 13px #49233938;font-family:"Noto Serif KR",Georgia,serif}
 #music-bar:before{content:"";position:absolute;inset:8px;pointer-events:none;z-index:-1;border:1px solid #e5ba923c;background:repeating-linear-gradient(135deg,transparent 0 28px,#f2d2a80a 28px 29px,transparent 29px 56px)}
@@ -589,37 +589,59 @@ function breakBoundaryGlass(pane) {
 }
 
 const soundButton=$('intro-sound'), split=$('intro-split');
-// A gesture on the opening can authorize this same media element on mobile.
+const glassAllowed=()=>volume>0&&!state.entered;
 const shatterCue=$('boundary-cue');
-let shatterStart=null, shatterAttempt=0;
-const shatterAllowed=()=>volume>0&&!state.started&&!state.entered;
-function playOpeningGlass(){
-  if(!shatterAllowed())return;
-  const elapsed=shatterStart===null?0:(performance.now()-shatterStart)/1000;
-  if(elapsed>=2.85)return;
-  if(shatterStart!==null&&!shatterCue.paused&&!shatterCue.muted)return;
-  const attempt=++shatterAttempt;
-  const priming=shatterStart===null;
-  shatterCue.volume=priming?0:volume;
-  if(shatterCue.readyState>=1)shatterCue.currentTime=elapsed;
-  shatterCue.play().then(()=>{
-    if(attempt!==shatterAttempt)return;
-    if(priming&&shatterStart===null){
-      shatterCue.pause();shatterCue.currentTime=0;
-    }
-  }).catch(()=>{ /* A later gesture retries while the glass is on screen. */ });
+let shatterContext, shatterBuffer, shatterSource, shatterGain;
+let shatterStart=null, shatterPlayed=false, fallbackPending=false;
+const shatterEvents=['pointerup','touchend','keydown','click'];
+function stopGlassListeners(){
+  shatterEvents.forEach(type=>document.removeEventListener(type,unlockGlass,true));
 }
-const glassGestures=['pointerup','click','keydown'];
+function glassOffset(){
+  // If autoplay was blocked through impact, keep the impact audible on the first tap.
+  return Math.min(1.19,Math.max(0,(performance.now()-shatterStart)/1000));
+}
+function playDecodedGlass(){
+  if(shatterPlayed||shatterStart===null||!shatterBuffer||shatterContext.state!=='running'||!glassAllowed())return;
+  shatterSource=shatterContext.createBufferSource();
+  shatterGain=shatterContext.createGain();
+  shatterGain.gain.value=Math.min(1,volume*1.65);
+  shatterSource.buffer=shatterBuffer;
+  shatterSource.connect(shatterGain);shatterGain.connect(shatterContext.destination);
+  shatterSource.start(0,glassOffset());
+  shatterPlayed=true;stopGlassListeners();
+  shatterSource.onended=()=>{shatterSource.disconnect();shatterGain.disconnect();shatterContext.close().catch(()=>{})};
+}
+function playGlassElement(){
+  if(shatterPlayed||fallbackPending||shatterStart===null||!glassAllowed())return;
+  fallbackPending=true;
+  shatterCue.volume=Math.min(1,volume*1.65);
+  shatterCue.currentTime=glassOffset();
+  shatterCue.play().then(()=>{shatterPlayed=true;stopGlassListeners()}).catch(()=>{}).finally(()=>{fallbackPending=false});
+}
+function unlockGlass(){
+  if(!glassAllowed())return;
+  const AudioEngine=window.AudioContext||window.webkitAudioContext;
+  if(!AudioEngine){playGlassElement();return}
+  if(!shatterContext){
+    try{
+      shatterContext=new AudioEngine();
+      const encoded=shatterCue.getAttribute('src').split(',')[1];
+      const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+      shatterContext.decodeAudioData(bytes.buffer,buffer=>{shatterBuffer=buffer;playDecodedGlass()},()=>{
+        shatterContext.close().catch(()=>{});playGlassElement();
+      });
+    }catch{playGlassElement();return}
+  }
+  if(shatterContext.state==='closed'){playGlassElement();return}
+  if(shatterContext.state==='running')playDecodedGlass();
+  else shatterContext.resume().then(playDecodedGlass).catch(playGlassElement);
+}
 function startOpeningGlass(){
-  shatterStart=performance.now();
-  // A tap during the black hold may still have a pending silent play.
-  ++shatterAttempt;
-  shatterCue.pause();
-  shatterCue.volume=volume;
-  playOpeningGlass();
-  setTimeout(()=>glassGestures.forEach(type=>document.removeEventListener(type,playOpeningGlass,true)),2850);
+  shatterStart=performance.now();unlockGlass();
 }
-glassGestures.forEach(type=>document.addEventListener(type,playOpeningGlass,true));
+shatterEvents.forEach(type=>document.addEventListener(type,unlockGlass,true));
+
 let splitOpened=false, splitFallback=0;
 function openSplit(){
  if(splitOpened)return;
