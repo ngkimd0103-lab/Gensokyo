@@ -187,16 +187,17 @@ nav{background:#f5e2d8f5;padding:12px 15px 15px;gap:12px}.navbtn{border:3px doub
 #intro-language{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:#000;color:#f4ede5;pointer-events:auto}
 #intro-language[hidden]{display:none}
 #intro-language p{margin:0;font:14px/1.6 system-ui,sans-serif;color:#c4bcb3}
-.language-options{display:flex;justify-content:center;gap:clamp(8px,3vw,26px);width:min(94%,540px);padding:24px 0 10px}
-.language-options button{--rim:#bd8464;--base:#452328;--shadow:#21171c;position:relative;isolation:isolate;flex:1;min-width:0;max-width:150px;min-height:135px;padding:20px 6px 15px;display:grid;align-content:center;justify-items:center;gap:6px;background:transparent;border:0;color:#fff0d7;cursor:pointer;font:600 clamp(17px,4vw,25px)/1.3 Georgia,"Noto Serif KR",serif;transition:transform .22s}
-.language-options button[lang="ja"]{--rim:#c39ca6;--base:#543749;--shadow:#291e30}
-.language-options button[lang="en-US"]{--rim:#ab9abf;--base:#39304c;--shadow:#1c1826}
-.language-options button::before,.language-options button::after{content:"";position:absolute;pointer-events:none;clip-path:polygon(50% 0,100% 12%,100% 90%,89% 100%,11% 100%,0 90%,0 12%)}
-.language-options button::before{inset:0;background:linear-gradient(125deg,#e9d1a6,var(--rim) 38%,#755e51 76%,#d3b98e);z-index:-2}
-.language-options button::after{inset:2px;background:repeating-linear-gradient(10deg,transparent 0 5px,#ffe0c207 6px,transparent 7px),linear-gradient(140deg,var(--base),var(--shadow));z-index:-1}
-.language-options svg{width:100%;max-width:110px;height:auto;display:block}
-.language-options .charm-mark{width:32px;height:5px;border-block:1px solid var(--rim);transform:skew(-30deg);margin:3px 0 0}
-.language-options button:is(:hover,:focus-visible){transform:translateY(-5px);outline:1px solid #dfc49d;outline-offset:4px}
+/* Hakurei paper talismans */
+.language-options{display:flex;justify-content:center;gap:clamp(12px,4vw,32px);width:min(92%,470px);padding:26px 0 10px}
+.language-options button{--ink:#88382f;--paper:#e8cda9;position:relative;isolation:isolate;flex:1;min-width:0;max-width:124px;padding:23px 6px 15px;display:grid;align-content:center;justify-items:center;gap:7px;background:none;border:0;color:#35251f;cursor:pointer;font:700 clamp(17px,4vw,24px)/1.2 Georgia,"Noto Serif KR",serif;transition:transform .2s;transform-origin:50% 0}
+.language-options button[lang="ja"]{--ink:#804656;--paper:#e6cad0}
+.language-options button[lang="en-US"]{--ink:#524465;--paper:#d6cfe1}
+.language-options button::before{content:"";position:absolute;inset:0;z-index:-1;clip-path:polygon(8% 0,92% 0,100% 5%,100% 100%,50% 96%,0 100%,0 5%);background:linear-gradient(90deg,transparent 4%,var(--ink) 4% 5%,transparent 5% 95%,var(--ink) 95% 96%,transparent 96%),repeating-linear-gradient(8deg,transparent 0 4px,#69411a0b 5px,transparent 6px),linear-gradient(110deg,var(--paper),#fff2d9 55%,var(--paper));border-block:4px solid var(--ink)}
+.language-options button::after{content:"";position:absolute;top:-12px;width:10px;height:22px;border:3px double var(--ink);border-radius:50%;background:linear-gradient(65deg,transparent 40%,var(--ink) 43% 54%,transparent 57%);transform:rotate(12deg)}
+.language-options button > svg{width:82%;max-width:88px;height:auto;display:block;background:#332933;border:2px solid var(--ink);border-radius:50% 50% 2px 2px}
+.language-options .charm-mark{display:block;width:14px;height:14px;border:3px double var(--ink);transform:rotate(-7deg);background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 3px)}
+.language-options button:is(:hover,:focus-visible){transform:rotate(-2deg) translateY(-3px)}
+.language-options button:focus-visible{outline:2px solid #fff1cd;outline-offset:4px}
 .language-options button:active{transform:translateY(1px)}
 @media(prefers-reduced-motion:reduce){.language-options button{transition:none}}
 #intro-language{overflow:hidden;isolation:isolate}
