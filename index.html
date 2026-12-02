@@ -178,7 +178,7 @@ nav{background:#f5e2d8f5;padding:12px 15px 15px;gap:12px}.navbtn{border:3px doub
 @keyframes fx-ray{0%{opacity:0;transform:translateX(-70%)}25%{opacity:.36}75%{opacity:.25}100%{opacity:0;transform:translateX(70%)}}
 @keyframes fx-clock-atmosphere{0%,100%{opacity:0}20%,66%{opacity:.32}}
 @media(prefers-reduced-motion:reduce){#character-fx{display:none!important}}
-</style><meta name="gensokyo-release" content="gensokyo-field-records-v8"><style>
+</style><meta name="gensokyo-release" content="gensokyo-field-records-v9"><style>
 #opening.black-opening{background:#000}
 #opening.black-opening > :not(#intro-split),#opening.black-opening::before,#opening.black-opening::after{visibility:hidden!important}
 #intro-split{position:absolute;inset:0;z-index:30;pointer-events:none;overflow:hidden;background:#000}
@@ -367,7 +367,7 @@ dialog{border:1px solid #c29785;border-radius:5px;background:var(--paper);max-wi
 html{background:#100d12;scroll-padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 body{background:#100d12}
 #site,#detail,#settings{--crt:#100d12;--crt-panel:#19141d;--crt-line:#4b3446;--crt-text:#f0e8ed;--crt-muted:#b5a7b3;--crt-pink:#fa8fb3;--ink:var(--crt-text);--muted:var(--crt-muted);--paper:var(--crt-panel);--line:var(--crt-line);--mono:ui-monospace,"Courier New",monospace}
-#site{color:var(--crt-text);min-height:100svh;padding-bottom:calc(74px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 20% 6%,#2a172480,transparent 62%),#100d12}
+#site{animation:archive-fade .42s both;color:var(--crt-text);min-height:100svh;padding-bottom:calc(74px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 20% 6%,#2a172480,transparent 62%),#100d12}
 #site .music,#site .mast{background:#120e15;color:var(--crt-text);border-bottom:1px solid #4e2b42;box-shadow:none}
 #site .music{letter-spacing:.05em;min-height:42px;font-family:var(--mono)}
 #site .music button{color:var(--crt-pink);border-color:#80516a}
@@ -440,6 +440,7 @@ body{background:#100d12}
  body:not(.no-motion) #nav .active .dock-index::after{animation:record-stroke .32s ease-out both}
  body:not(.no-motion) #world.story-seen .record-photo{animation:record-photo .5s 160ms ease-out both}
 }
+@keyframes archive-fade{from{opacity:0}to{opacity:1}}
 @keyframes record-stroke{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @keyframes record-photo{from{opacity:.35;transform:translateY(.3rem)}to{opacity:1;transform:none}}
 </style></head><body>
