@@ -178,7 +178,7 @@ nav{background:#f5e2d8f5;padding:12px 15px 15px;gap:12px}.navbtn{border:3px doub
 @keyframes fx-ray{0%{opacity:0;transform:translateX(-70%)}25%{opacity:.36}75%{opacity:.25}100%{opacity:0;transform:translateX(70%)}}
 @keyframes fx-clock-atmosphere{0%,100%{opacity:0}20%,66%{opacity:.32}}
 @media(prefers-reduced-motion:reduce){#character-fx{display:none!important}}
-</style><meta name="gensokyo-release" content="gensokyo-shrine-dock-v13"><style>
+</style><meta name="gensokyo-release" content="gensokyo-gentle-text-v14"><style>
 #opening.black-opening{background:#000}
 #opening.black-opening > :not(#intro-split),#opening.black-opening::before,#opening.black-opening::after{visibility:hidden!important}
 #intro-split{position:absolute;inset:0;z-index:30;pointer-events:none;overflow:hidden;background:#000}
@@ -285,8 +285,8 @@ dialog{border:1px solid #c29785;border-radius:5px;background:var(--paper);max-wi
 @keyframes title-ink{from{opacity:0;transform:translateY(.36em)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference){
  body:not(.no-motion) #site:not(.story-entered) .hero :is(.title-glyph,.scene-line),body:not(.no-motion) #world.story-ready:not(.story-seen) .scene-line{opacity:0}
- #site.story-entered .hero .title-glyph{animation:title-ink .57s calc(var(--beat,0)*120ms) cubic-bezier(.2,.72,.24,1) both}
- #site.story-entered .hero .scene-line,#world.story-seen .scene-line{animation:scene-ink .69s calc(var(--lead,160ms) + var(--beat,0)*240ms) cubic-bezier(.2,.72,.24,1) both}
+ #site.story-entered .hero .title-glyph{animation:title-ink .98s calc(var(--beat,0)*200ms) cubic-bezier(.29,.55,.34,1) both}
+ #site.story-entered .hero .scene-line,#world.story-seen .scene-line{animation:scene-ink 1.16s calc(var(--lead,160ms) + var(--beat,0)*440ms) cubic-bezier(.29,.55,.34,1) both}
  #home .scene-line{--lead:260ms}
 }
 @media(max-width:420px){#home .scene-lines{font-size:1.06rem}.story-panel .scene-lines{font-size:1.16rem}}
