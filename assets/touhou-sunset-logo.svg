@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1500 650" width="3000" height="1300" role="img" aria-label="동방 프로젝트">
+<title>동방 프로젝트 — Touhou Project</title>
+<defs>
+<linearGradient id="ink" x1="0" y1="0" x2="0.2" y2="1"><stop stop-color="#c86e58"/><stop offset=".46" stop-color="#a14d40"/><stop offset="1" stop-color="#6e4035"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#b97150"/><stop offset=".55" stop-color="#96513e"/><stop offset="1" stop-color="#704238"/></linearGradient>
+<linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff2db"/></linearGradient>
+<g id="letters" fill-rule="evenodd">
+<g transform="translate(76 200) rotate(-8 100 130)">
+<path d="M30 6 Q62 16 161 0 L151 24 Q105 31 61 30 L56 76 Q100 78 165 64 L154 91 Q89 106 27 98 L35 29 20 14Z M90 103 Q113 96 117 103 L111 132 Q151 132 193 121 L184 143 Q87 158 4 149 L15 130 Q49 136 87 132Z M99 165 C153 147 184 176 174 209 C162 246 87 266 49 235 C12 204 47 174 99 165Z M101 186 C72 192 57 204 65 216 C81 236 137 220 141 201 C144 187 124 181 101 186Z"/>
+</g>
+<g transform="translate(284 218) rotate(-4 100 120)">
+<path d="M13 1 L43 11 39 40 94 37 97 0 126 8 121 112 Q74 126 16 113 L21 30Z M39 61 L36 93 92 89 93 58Z M147 0 L181 5 174 60 217 49 211 76 174 81 168 143 140 157Z M104 157 C148 145 188 164 183 195 C178 229 120 253 72 239 C23 226 26 190 52 174 Q72 161 104 157Z M103 181 C68 184 58 198 65 209 C78 225 132 220 147 201 C159 185 133 175 103 181Z"/>
+</g>
+<g transform="translate(526 256) rotate(3 92 94)">
+<path d="M9 9 Q92 14 170 0 L162 25 134 31 125 95 172 90 165 115 Q76 129 3 118 L14 94 43 98 38 36 12 37Z M65 35 L71 99 99 96 106 33Z M3 151 Q70 159 184 139 L174 166 Q81 183 0 174Z"/>
+</g>
+<g transform="translate(719 245) rotate(-4 95 105)">
+<path d="M15 9 Q84 10 162 0 L158 63 51 70 49 97 Q101 99 170 86 L159 112 Q74 126 20 117 L27 49 129 43 130 27 8 32Z M82 128 L111 123 108 159 Q147 158 181 147 L174 174 Q84 188 0 179 L11 155 80 161Z"/>
+</g>
+<g transform="translate(910 238) rotate(3 91 110)">
+<path d="M6 17 Q55 18 112 3 L105 26 68 34 Q77 61 111 79 L95 100 Q69 88 52 61 Q32 96 0 112 L4 85 Q29 61 37 36 L5 42Z M117 9 L143 15 138 56 158 53 160 0 188 5 179 130 151 140 156 76 136 79 131 130 106 137Z M17 148 Q97 150 165 136 L159 203 138 220 136 165 Q75 181 9 174Z"/>
+</g>
+<g transform="translate(1113 221) rotate(-5 102 115)">
+<path d="M23 12 Q102 15 186 0 L176 28 Q110 39 56 38 L54 58 Q111 57 170 47 L163 71 Q99 83 52 81 L49 104 Q107 107 186 90 L175 120 Q85 137 19 124 L28 35Z M0 164 Q88 173 207 148 L193 180 Q88 200 3 190Z"/>
+</g>
+</g>
+</defs>
+<path fill="url(#ink)" d="M48 406 C105 389 117 322 127 261 C138 195 170 130 249 86 C213 120 186 162 171 207 C151 267 150 333 113 380 C92 404 71 414 48 406Z M83 293 C100 212 149 150 212 115 C169 150 132 213 112 277Z M109 433 C249 470 319 464 414 434 C555 389 626 471 743 469 C914 466 1111 411 1436 405 C1329 425 1251 454 1172 483 C1021 538 885 538 747 515 C615 492 567 454 434 485 C300 517 191 496 109 433Z"/>
+<path fill="#9b5943" d="M128 487 C292 532 433 494 536 496 C683 499 743 569 885 553 C817 586 732 567 666 542 C528 493 445 562 292 540 C225 530 169 510 128 487Z"/>
+<g transform="translate(1000 20)" fill="url(#ink)">
+<path d="M51 104 Q24 57 35 10 C75 23 113 34 143 67 Q161 43 181 62 Q230 25 286 20 Q281 62 270 110 Q307 140 307 189 Q302 222 276 239 L289 210 Q265 237 240 248 L252 219 Q224 248 213 282 L195 258 Q179 278 181 314 Q131 345 76 321 L42 335 Q67 296 61 258 Q28 266 6 251 Q30 233 30 211 L11 225 Q9 200 29 175 L14 186 Q17 138 51 104Z"/>
+<path fill="#fff3ec" opacity=".8" d="M37 21 Q77 30 129 68 Q90 43 45 43Z M284 31 Q242 37 197 68 Q244 48 278 51Z M204 129 Q248 146 263 193 Q244 159 215 152Z M219 152 Q241 170 246 201 Q228 183 219 152Z M173 191 Q165 237 146 252 Q165 223 167 193Z"/>
+<path d="M49 300 Q119 276 171 301 Q210 277 260 286 L276 340 198 376 90 355 33 342Z"/>
+<path fill="#fff4ec" d="M105 302 L163 327 140 342 88 312Z M173 327 L226 299 242 311 190 344Z"/>
+</g>
+<use xlink:href="#letters" transform="translate(0 7)" fill="#704138" stroke="#704138" stroke-width="15" stroke-linejoin="round"/>
+<use xlink:href="#letters" fill="url(#edge)" stroke="url(#edge)" stroke-width="17" stroke-linejoin="round"/>
+<use xlink:href="#letters" fill="url(#paper)" stroke="#fffaef" stroke-width="2" stroke-linejoin="round"/>
+<path d="M218 507 Q547 523 714 519 M853 519 Q1078 517 1298 489" fill="none" stroke="#bd7950" stroke-width="2.5"/>
+<g fill="#9a563c"><path d="M764 506 L777 519 764 532 751 519Z"/><path d="M790 510 L799 519 790 528 781 519Z"/><path d="M738 510 L747 519 738 528 729 519Z"/></g>
+<g text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-weight="bold" font-size="45" letter-spacing="7"><text x="755" y="595" fill="#fff2db" stroke="#754239" stroke-width="4" stroke-linejoin="round">TOUHOU PROJECT</text><text x="755" y="595" fill="#fff2db">TOUHOU PROJECT</text></g>
+<path fill="#a86142" d="M366 572 l7 7 -7 7 -7 -7Z M1143 572 l7 7 -7 7 -7 -7Z"/>
+</svg>
